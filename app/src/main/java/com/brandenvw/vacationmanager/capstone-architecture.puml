@@ -1,0 +1,65 @@
+@startuml
+title Vacation Manager – System Architecture (High Level)
+left to right direction
+skinparam packageStyle rectangle
+hide members
+skinparam classAttributeIconSize 0
+
+package "UI (Activities)" as UI {
+  class LoginActivity
+  class MainActivity
+  class VacationList
+  class VacationDetails
+  class ExcursionDetails
+  class ReportActivity
+}
+
+package "ViewModel" as VM {
+  class MainViewModel
+  class VacationListViewModel
+  class VacationDetailsViewModel
+  class ExcursionDetailsViewModel
+}
+
+package "Repository" as REPO {
+  class Repository
+}
+
+package "DAO (Room)" as DAO {
+  interface VacationDao
+  interface ExcursionDao
+}
+
+package "Database (Room)" as DB {
+  class AppDatabase
+  class VacationDatabaseBuilder
+}
+
+package "Entities" as ENT {
+  class Vacation
+  class Excursion
+  class VacationWithExcursions
+}
+
+package "Util / Security" as UTIL {
+  class AuthManager
+  class SessionManager
+}
+
+' Relationships (high level)
+UI --> VM
+VM --> REPO.Repository
+REPO.Repository --> DAO.VacationDao
+REPO.Repository --> DAO.ExcursionDao
+DAO.VacationDao ..> ENT.Vacation
+DAO.ExcursionDao ..> ENT.Excursion
+DB.AppDatabase ..> DAO.VacationDao
+DB.AppDatabase ..> DAO.ExcursionDao
+DB.VacationDatabaseBuilder --> DB.AppDatabase
+UTIL.AuthManager <- UI.LoginActivity
+UTIL.SessionManager <- UI.LoginActivity
+
+' Domain relation
+ENT.Vacation "1" -- "*" ENT.Excursion : contains
+
+@enduml

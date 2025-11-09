@@ -1,0 +1,58 @@
+@startuml
+
+' === Entities ===
+class Vacation {
+  - int id
+  - String title
+  - String startDate
+  - String endDate
+}
+
+class Excursion {
+  - int id
+  - String location
+  - String date
+}
+
+class VacationWithExcursions {
+}
+
+' === DAO Layer ===
+interface VacationDao {
+  + insert(Vacation)
+  + update(Vacation)
+  + delete(Vacation)
+  + getAll()
+}
+
+interface ExcursionDao {
+  + insert(Excursion)
+  + update(Excursion)
+  + delete(Excursion)
+  + getAll()
+}
+
+' === Repository ===
+class Repository {
+  + getAllVacations()
+  + getAllExcursions()
+}
+
+' === ViewModels ===
+class VacationListViewModel
+class VacationDetailsViewModel
+class ExcursionDetailsViewModel
+class MainViewModel
+
+' === Relationships ===
+Vacation "1" -- "*" Excursion : contains >
+VacationDao ..> Vacation
+ExcursionDao ..> Excursion
+Repository --> VacationDao
+Repository --> ExcursionDao
+VacationListViewModel --> Repository
+VacationDetailsViewModel --> Repository
+ExcursionDetailsViewModel --> Repository
+MainViewModel --> Repository
+
+@enduml

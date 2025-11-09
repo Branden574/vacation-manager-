@@ -1,0 +1,29 @@
+# Android Studio/IntelliJ IDEA
+*.iml
+.idea/
+
+# Gradle
+.gradle/
+build/
+app/build/
+
+# Local configuration
+local.properties
+
+# Native code
+.externalNativeBuild
+.cxx
+
+# Logs and temp files
+*.log
+tmp/
+temp/
+
+# macOS
+.DS_Store
+
+# Other common ignores
+captures/
+
+gradle.properties
+keystore/*.jks
